@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "AIAssistedLeanTensorRank_neuro"
+  description: >-
+    Unconditional Lean 4 formalization of the sharp upper bound cprank(T) ≤ 2n - 1
+    for every complex n × n × 3 tensor (Atkinson–Stephens 1979; Sumi–Miyazaki–Sakata,
+    arXiv:0806.4048, Theorem 4.5), matching Google DeepMind's formal-conjectures
+    benchmark statement FormalConjectures/Arxiv/0805.3777/TensorRank.lean over Mathlib
+    Holor ℂ [n, n, 3]. Three-way CP/PARAFAC tensor rank bounds are directly relevant
+    to multi-way EEG (channel × time × frequency) and multi-subject neuroimaging
+    decompositions.
+  authors:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+
+classification:
+  arxiv: ["cs.LO", "math.AC", "math.RA"]
+  msc2020: ["03B35", "15A69", "15A21"]
+
+sources:
+  - title: "About the maximal rank of 3-tensors over the real and the complex number field"
+    authors:
+      - "Toshio Sumi"
+      - "Mitsuhiro Miyazaki"
+      - "Toshio Sakata"
+    id: "arXiv:0806.4048"
+    type: "article"
+    location: "https://arxiv.org/abs/0806.4048"
+    relationship: "adapts"
+    note: "Adapts Theorem 4.5 and its diagonal-perturbation / normal-form reduction to prove cprank(T) ≤ 2n - 1 for complex n × n × 3 tensors; over ℂ Case 4 applies strong induction directly on the r × r principal block."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the generic and typical ranks of 3-tensors"
+    authors:
+      - "Shmuel Friedland"
+    id: "arXiv:0805.3777"
+    type: "article"
+    location: "https://arxiv.org/abs/0805.3777"
+    relationship: "background"
+    note: "Background source for Google DeepMind formal-conjectures file FormalConjectures/Arxiv/0805.3777/TensorRank.lean, whose cprank_le_of_three_slices theorem statement Challenge.lean matches."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the maximal multiplicative complexity of a family of bilinear forms"
+    authors:
+      - "M. D. Atkinson"
+      - "N. M. Stephens"
+    id: "doi:10.1016/0024-3795(79)90027-2"
+    type: "article"
+    location: "https://doi.org/10.1016/0024-3795(79)90027-2"
+    relationship: "background"
+    note: "Original 1979 complex n × n × 3 maximal rank bound (2n - 1)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Unconditionally proves TensorRankChallenge.cprank_le_of_three_slices in Lean 4
+    for all n ≥ 1 and T : Holor ℂ [n, n, 3] using only the three standard axioms
+    (propext, Classical.choice, Quot.sound). Challenge.lean (28 lines) uses only
+    Mathlib types (Holor and Holor.cprank). Does not claim formalization of
+    real-field n × n × 3 bounds or larger slice dimensions from arXiv:0805.3777
+    or arXiv:0806.4048.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "TensorRankChallenge.cprank_le_of_three_slices"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon Medium"]
+      framework: "Google Antigravity Orchestrator"
+      tool_setup: "Lean 4, Mathlib4, Lake build/tool-loop feedback, and Palomar Comparator multi-kernel verification."
+      cost:
+        wall_time: "several hours across agentic proof sessions"
+        spend_usd: "subscription-based usage"
+        hardware: "API-hosted model; Lean builds on a local Dell Precision 7820 Tower (Intel Xeon Bronze 3104, 6 cores @ 1.70 GHz, 32 GB RAM, NVIDIA Quadro P1000 unused, Ubuntu 26.04.1 LTS)"
+      prompting_notes: "Human selected the formal-conjectures target and Palomar/Comparator gates; AI drafted the Lean 4 proof modules (TripleRank, DiagPerturb, ThreeSlicesBound), tactics, and paper exposition."
+  spend_usd: "subscription-based usage"
+  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel and checked across Lean, nanoda, and con-ron via Palomar Comparator."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human author is not a specialist in algebraic geometry, multilinear
+    algebra, or tensor rank theory and followed a black-box kernel-verification
+    workflow: inspecting Challenge.lean statement types against Mathlib Holor,
+    AxiomAudit.lean, and automated build/comparator gates across Lean, nanoda,
+    and con-ron.
+
+alignment:
+  namespace: "TensorRankChallenge"
+  statements:
+    - source: "Complex n × n × 3 tensor CP rank bound (FormalConjectures/Arxiv/0805.3777/TensorRank.lean; SMS10 Theorem 4.5)"
+      lean: "TensorRankChallenge.cprank_le_of_three_slices"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match between Challenge.lean and Solution.lean verified by Palomar Comparator across Lean, nanoda, and con-ron."
+
+acknowledgements: "Lean, Mathlib4, Toshio Sumi, Mitsuhiro Miyazaki, Toshio Sakata, Shmuel Friedland, M. D. Atkinson, N. M. Stephens, Google DeepMind formal-conjectures, and the Palomar Registry maintainers."

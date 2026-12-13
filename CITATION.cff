@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "An AI-Assisted Lean 4 Formalization of the 2n - 1 CP Rank Bound for Complex n × n × 3 Tensors"
+message: "If you use this Lean 4 formalization of the complex n × n × 3 tensor CP rank bound, please cite this repository."
+type: software
+authors:
+  - family-names: Pusuluri
+    given-names: Krishna
+    email: pusuluri.krishna@gmail.com
+repository-code: "https://github.com/pusulurikrishna/AIAssistedLeanTensorRank_neuro"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - AI-assisted theorem proving
+  - tensor rank
+  - CP decomposition
+  - PARAFAC
+  - neuroimaging

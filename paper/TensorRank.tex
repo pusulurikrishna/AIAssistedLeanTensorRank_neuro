@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\title{An AI-Assisted Lean 4 Formalization of the $2n - 1$ CP Rank Bound for Complex $n \times n \times 3$ Tensors}
+\author{Krishna Pusuluri \\ \small (with AI-assisted Lean formalization and exposition via Google Antigravity Orchestrator)}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, machine-checked Lean~4 formalization of the classical sharp upper bound $\mathrm{cprank}(T) \le 2n - 1$ for every complex $n \times n \times 3$ tensor ($n \ge 1$), originally proved by Atkinson and Stephens~(1979) and developed in \texttt{arXiv:0806.4048} (Sumi, Miyazaki, and Sakata, Theorem~4.5), matching the theorem statement in Google DeepMind's \texttt{formal-conjectures} benchmark (\texttt{FormalConjectures/Arxiv/0805.3777/TensorRank.lean}). Our formalization adapts the diagonal-perturbation separability argument, resultant-based witness construction, Lagrange interpolation over $\mathbb{C}[X]$, and case analysis on normal-form $n \times n \times 3$ slice triples; over $\mathbb{C}$, the all-dependent border case reduces directly via strong induction on the $r \times r$ principal block. Three-way CP/PARAFAC tensor rank bounds are directly relevant to multi-way EEG (\texttt{channel} $\times$ \texttt{time} $\times$ \texttt{frequency}) and multi-subject neuroimaging decompositions. All proofs are verified unconditionally inside Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc2}, Mathlib4) using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and accepted across Lean's kernel, \texttt{nanoda}, and \texttt{con-ron} via Palomar Comparator. Consistent with our black-box verification workflow, the human author is not a specialist in multilinear algebra and relied on kernel verification of the Mathlib \texttt{Holor} statement while AI drafted the internal proofs and exposition.
+\end{abstract}
+
+\section{Statement of the Formalized Theorem}
+Let $T \in \mathbb{C}^{n \times n \times 3}$ be a three-way complex tensor with $n \ge 1$, represented in Mathlib as a value of type \texttt{Holor} $\mathbb{C}$ \texttt{[n, n, 3]} with CANDECOMP/PARAFAC rank \texttt{Holor.cprank}. The formalized theorem in \texttt{Challenge.lean} states:
+
+\begin{quote}
+\textbf{Theorem (\texttt{TensorRankChallenge.cprank\_le\_of\_three\_slices}).}
+For every $n \ge 1$ and $T : \mathrm{Holor}\;\mathbb{C}\;[n, n, 3]$,
+\[
+  T.\mathrm{cprank} \le 2n - 1.
+\]
+\end{quote}
+
+This statement matches Google DeepMind's \texttt{formal-conjectures} target (\texttt{FormalConjectures/Arxiv/0805.3777/TensorRank.lean}, referencing Friedland~\texttt{arXiv:0805.3777}). Three-slice complex tensor rank bounds also underpin CP/PARAFAC complexity and identifiability analysis in multi-way neuroimaging applications such as EEG time--frequency--channel decomposition~\cite{miwakeichi2004}.
+
+\section{Modular Proof Architecture}
+The Lean formalization spans approximately 3,040 lines across self-contained modules:
+\begin{enumerate}
+  \item \textbf{Slice-triple rank calculus (\texttt{TensorRank/TripleRank.lean}):} Defines \texttt{TripleRankLe r A1 A2 A3} for triples of $n \times n$ complex matrices and connects it to \texttt{Holor.cprank}. Establishes invariance under matrix equivalence, transposition, reindexing, slice span transformations, and subadditivity, as well as the separable-pencil bound: if $A_1$ is invertible and $(A_1^{-1} A_2)$ has separable characteristic polynomial, then $(A_1, A_2, 0)$ has rank $\le n$.
+  \item \textbf{Diagonal perturbation and polynomial witnesses (\texttt{TensorRank/DiagPerturb.lean}):} Proves that any pair of matrices $(A_1, A_2)$ admits diagonal shifts $d_1, d_2$ making $(A_1 + \mathrm{diag}\,d_1)$ invertible and $(A_1 + \mathrm{diag}\,d_1)^{-1}(A_2 + \mathrm{diag}\,d_2)$ separable, by evaluating the resultant of $\det(A_2 + \mathrm{diag} - \lambda (A_1 + \mathrm{diag}))$ and its derivative at an explicit invertible witness. Also develops Lagrange interpolation over $\mathbb{C}[X]$ (\texttt{exists\_matrix\_of\_poly\_witnesses}) and Lemma~3.1 cases~(a)/(b) (\texttt{lem\_use\_ab\_a}, \texttt{lem\_use\_ab\_b}).
+  \item \textbf{Strong induction bound (\texttt{TensorRank/ThreeSlicesBound.lean}):} Proves \texttt{tripleRankLe\_two\_mul\_sub\_one} by strong induction on $n \ge 1$: handles invertible third slices by shifting a zero-determinant combination, normalizes singular $A_3$ into $\mathrm{diag}(I_r, 0)$, handles $r = 0$, handles zero columns/rows in off-diagonal borders (\texttt{tripleRankLe\_of\_zero\_last\_col}), handles linearly independent border rows/columns via Lemma~4.4 alignment (\texttt{lem\_prep\_as\_lemma3}) and \texttt{lem\_use\_ab\_b}, and closes the all-dependent border Case~4 by applying the strong induction hypothesis directly on the $r \times r$ block to achieve $(2r - 1) + (n - r) + (n - r) = 2n - 1$.
+\end{enumerate}
+
+\section{Verification and AI-Assisted Methodology}
+This formalization was constructed with \textbf{Google Antigravity Orchestrator} using \textbf{Gemini 4 Neon Medium} (subscription-based usage; builds executed on a Dell Precision 7820 Tower workstation). Mathematical correctness rests solely on typechecking by Lean~4.
+
+The repository passes both \texttt{./scripts/verify\_lean.sh} (confirming zero \texttt{sorry}, zero custom axioms, and dependency strictly on \texttt{[propext, Classical.choice, Quot.sound]} in \texttt{TensorRank/AxiomAudit.lean}) and \texttt{./scripts/verify-comparator.sh} (confirming kernel equivalence of \texttt{Challenge.lean} and \texttt{Solution.lean} across Lean's default kernel, \texttt{nanoda}, and \texttt{con-ron}, with 51,742 declarations accepted). Consistent with a black-box verification workflow for non-specialists, the human author inspected the statement surface, axiom dependencies, and automated verifier gates, while AI drafted the internal proofs and technical exposition.
+
+\begin{thebibliography}{9}
+\bibitem{sms2010} T.~Sumi, M.~Miyazaki, and T.~Sakata, \emph{About the maximal rank of 3-tensors over the real and the complex number field}, \texttt{arXiv:0806.4048}, 2010.
+\bibitem{atkinson1979} M.~D. Atkinson and N.~M. Stephens, \emph{On the maximal multiplicative complexity of a family of bilinear forms}, Linear Algebra Appl.~\textbf{27} (1979), 1--8.
+\bibitem{friedland2008} S.~Friedland, \emph{On the generic and typical ranks of 3-tensors}, \texttt{arXiv:0805.3777}, 2008.
+\bibitem{miwakeichi2004} F.~Miwakeichi, E.~Mart\'{\i}nez-Montes, P.~A. Vald\'es-Sosa, N.~Nishiyama, H.~Mizuhara, and Y.~Yamaguchi, \emph{Decomposing EEG data into space--time--frequency components using parallel factor analysis}, NeuroImage~\textbf{22} (2004), 1035--1045.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\end{thebibliography}
+
+\end{document}
