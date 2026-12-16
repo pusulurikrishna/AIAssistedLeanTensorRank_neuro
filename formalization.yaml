@@ -8,9 +8,10 @@ project:
     for every complex n × n × 3 tensor (Atkinson–Stephens 1979; Sumi–Miyazaki–Sakata,
     arXiv:0806.4048, Theorem 4.5), matching Google DeepMind's formal-conjectures
     benchmark statement FormalConjectures/Arxiv/0805.3777/TensorRank.lean over Mathlib
-    Holor ℂ [n, n, 3]. Three-way CP/PARAFAC tensor rank bounds are directly relevant
-    to multi-way EEG (channel × time × frequency) and multi-subject neuroimaging
-    decompositions.
+    Holor ℂ [n, n, 3]. Three-way CP/PARAFAC tensor decompositions provide general
+    applied context in areas such as neuroimaging (hence the _neuro queue suffix),
+    while the theorem formalized here specifically bounds the CP rank of complex
+    n × n × 3 tensors.
   authors:
     - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
   license: "Apache-2.0"

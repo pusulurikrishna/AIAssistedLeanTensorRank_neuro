@@ -7,7 +7,7 @@ authors:
     given-names: Krishna
     email: pusuluri.krishna@gmail.com
 repository-code: "https://github.com/pusulurikrishna/AIAssistedLeanTensorRank_neuro"
-version: "1.0.3"
+version: "1.0.4"
 date-released: "2026-12-15"
 license: Apache-2.0
 keywords:
